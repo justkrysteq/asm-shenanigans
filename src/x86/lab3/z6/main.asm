@@ -14,48 +14,6 @@ main PROC
 	call ExitProcess@4
 main ENDP
 
-wyswietl_EAX PROC
-	pusha
-	sub esp, 12 ; rezerwacja 12 bajtow na tablice znaki
-	mov edi, esp ; edi to tablica znaki
-
-	mov esi, 10 ; indeks w tablicy 'znaki'
-	mov ebx, 10 ; dzielnik równy 10
-
-	konwersja:
-		xor edx, edx ; zerowanie starszej części dzielnej
-		div ebx ; dzielenie przez 10, reszta w EDX,
-		; iloraz w EAX
-		add dl, 30H ; zamiana reszty z dzielenia na kod ASCII
-		mov [edi][esi], dl; zapisanie cyfry w kodzie ASCII
-		dec esi ; zmniejszenie indeksu
-		test eax, eax ; sprawdzenie czy iloraz = 0
-		jnz konwersja ; skok, gdy iloraz niezerowy
-		; wypełnienie pozostałych bajtów spacjami i wpisanie
-		; znaków nowego wiersza
-	wypeln:
-		test esi, esi
-		jz wyswietl ; skok, gdy ESI = 0
-		mov BYTE PTR [edi][esi], 20H ; kod spacji
-		dec esi ; zmniejszenie indeksu
-		jmp wypeln
-
-	wyswietl:
-	mov BYTE PTR [edi][0], 0AH ; kod nowego wiersza
-	mov BYTE PTR [edi][11], 0AH ; kod nowego wiersza
-	; wyświetlenie cyfr na ekranie
-	push DWORD PTR 12 ; liczba wyświetlanych znaków
-	push DWORD PTR edi ; adres wyśw. obszaru
-	push DWORD PTR 1; numer urządzenia (ekran ma numer 1)
-	call _write ; wyświetlenie liczby na ekranie
-	add esp, 12 ; usunięcie parametrów ze stosu
-
-	add esp, 12
-	popa
-
-	ret
-wyswietl_EAX ENDP
-
 wczytaj_do_EAX_hex PROC
 	; wczytywanie liczby szesnastkowej z klawiatury – liczba po
 	; konwersji na postać binarną zostaje wpisana do rejestru EAX
@@ -137,5 +95,47 @@ wczytaj_do_EAX_hex PROC
 
 	ret
 wczytaj_do_EAX_hex ENDP
+
+wyswietl_EAX PROC
+	pusha
+	sub esp, 12 ; rezerwacja 12 bajtow na tablice znaki
+	mov edi, esp ; edi to tablica znaki
+
+	mov esi, 10 ; indeks w tablicy 'znaki'
+	mov ebx, 10 ; dzielnik równy 10
+
+	konwersja:
+		xor edx, edx ; zerowanie starszej części dzielnej
+		div ebx ; dzielenie przez 10, reszta w EDX,
+		; iloraz w EAX
+		add dl, 30H ; zamiana reszty z dzielenia na kod ASCII
+		mov [edi][esi], dl; zapisanie cyfry w kodzie ASCII
+		dec esi ; zmniejszenie indeksu
+		test eax, eax ; sprawdzenie czy iloraz = 0
+		jnz konwersja ; skok, gdy iloraz niezerowy
+		; wypełnienie pozostałych bajtów spacjami i wpisanie
+		; znaków nowego wiersza
+	wypeln:
+		test esi, esi
+		jz wyswietl ; skok, gdy ESI = 0
+		mov BYTE PTR [edi][esi], 20H ; kod spacji
+		dec esi ; zmniejszenie indeksu
+		jmp wypeln
+
+	wyswietl:
+	mov BYTE PTR [edi][0], 0AH ; kod nowego wiersza
+	mov BYTE PTR [edi][11], 0AH ; kod nowego wiersza
+	; wyświetlenie cyfr na ekranie
+	push DWORD PTR 12 ; liczba wyświetlanych znaków
+	push DWORD PTR edi ; adres wyśw. obszaru
+	push DWORD PTR 1; numer urządzenia (ekran ma numer 1)
+	call _write ; wyświetlenie liczby na ekranie
+	add esp, 12 ; usunięcie parametrów ze stosu
+
+	add esp, 12
+	popa
+
+	ret
+wyswietl_EAX ENDP
 
 END
