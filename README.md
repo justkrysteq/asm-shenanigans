@@ -10,6 +10,7 @@ This is a repo with some small projects and exercises to learn assembly (MASM).
 First you need to acknowledge that there is a strict project stucture.
 
 Which looks like this:
+
 ```
 asm-shenanigans/
 ├── build/
@@ -54,3 +55,28 @@ c
 ```
 
 For any other needs you can look into the Makefile which contains options to compile without running and debug.
+
+### Support for C + MASM projects
+
+> [!NOTE]
+> It won't work out of the box, because for now it bases on 3GB of lib files copied from Visual Studio, so I naturally added them to .gitignore
+
+You're gonna need a directory called `toolchain` with a layout like this:
+
+```
+toolchain
+├── msvc
+│   ├── include
+│   └── lib
+└── winsdk
+    ├── Include
+    │   ├── shared
+    │   ├── ucrt
+    │   └── um
+    └── Lib
+        ├── ucrt
+        ├── ucrt_enclave
+        └── um
+```
+
+You'll need to copy those dirs from a working Visual Studio installation.
