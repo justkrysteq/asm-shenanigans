@@ -3,7 +3,8 @@
 extern float calc_l(float r);
 
 int main() {
-	float r = 3.0;
+	float r;
+	scanf_s("%f", &r);
 
 	printf("%f\n", calc_l(r));
 	return 0;

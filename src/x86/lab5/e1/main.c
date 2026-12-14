@@ -3,7 +3,8 @@
 extern float calc_area(float r);
 
 int main() {
-	float r = 3.0;
+	float r;
+	scanf_s("%f", &r);
 
 	printf("%f\n", calc_area(r));
 	return 0;
