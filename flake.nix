@@ -14,6 +14,7 @@
 			packages = with pkgs; [
 				gnumake lld clang
 				wineWow64Packages.stable
+				dosbox
 
 				# Aliases
 				(writeShellScriptBin "c" "make clean")
